@@ -683,6 +683,10 @@
   .guide-band p { color: var(--ink-soft); margin-top: 8px; max-width: 60ch; }
   .guide-band a { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--paper); background: var(--ink); text-decoration: none; padding: 14px 20px; white-space: nowrap; }
   .guide-band a:hover { background: var(--stamp); }
+  .guide-band .offer { text-align: center; }
+  .guide-band .offer-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stamp); border: 1px solid var(--stamp); padding: 3px 8px; margin-bottom: 10px; transform: rotate(-3deg); }
+  .guide-band .offer-price { font-family: 'Fraunces', serif; font-size: 26px; margin-bottom: 10px; }
+  .guide-band .offer-price s { color: var(--muted); font-size: 18px; margin-right: 6px; }
   @media (max-width: 780px) { .guide-band { grid-template-columns: 1fr; padding: 24px; } }
 
   /* fade-in on load */
@@ -1456,7 +1460,11 @@ Don't catch 101 Kleene St or 1starwarsmovie though.</textarea>
       <h2 id="guide-title">Want to <em>learn</em> it, not just look it up?</h2>
       <p>The Regex Field Guide takes you from your first pattern to lookarounds, step by step, with exercises, answers and practice files you can run in this laboratory.</p>
     </div>
-    <a href="https://musahawa.gumroad.com/l/regex-guide">Get the guide</a>
+    <div class="offer">
+      <span class="offer-tag">Half price</span>
+      <p class="offer-price"><s>$9</s>$4.50</p>
+      <a href="https://musahawa.gumroad.com/l/regex-guide/GET50REGEX">Get it now, 50% off</a>
+    </div>
   </aside>
   <footer>
     <div class="ornament">/.*?/</div>
