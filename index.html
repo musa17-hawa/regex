@@ -488,9 +488,6 @@
     padding: 100px 0 80px;
     background: var(--ink);
     color: var(--paper);
-    margin: 0 -100vw;
-    padding-left: calc(100vw);
-    padding-right: calc(100vw);
     position: relative;
   }
 
@@ -654,11 +651,39 @@
     .toc-list { columns: 1; }
     .stamp { width: 90px; height: 90px; top: 40px; }
     .stamp-symbol { font-size: 24px; }
-    .tester-section { padding-left: 24px; padding-right: 24px; margin: 0 -24px; }
+    .tester-section { padding-left: 24px; padding-right: 24px; }
     .tester-section .container { padding: 0; }
     .tester-row { grid-template-columns: 1fr; gap: 8px; }
     .tester-label { padding-top: 0; }
   }
+
+  @media (max-width: 520px) {
+    .stamp { display: none; }
+  }
+
+  /* groups table + empty matches in the laboratory */
+  .highlight-output mark.zw {
+    display: inline-block; width: 2px; height: 1.15em; padding: 0; margin: 0 -1px;
+    vertical-align: -0.2em; background: var(--stamp); border-radius: 0;
+  }
+  .groups { margin-top: 18px; border-top: 1px solid rgba(241, 232, 212, 0.15); padding-top: 14px; }
+  .groups:empty { display: none; }
+  .groups table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .groups th { text-align: left; font-weight: 400; color: var(--ochre); letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; padding: 0 12px 6px 0; }
+  .groups td { padding: 4px 12px 4px 0; vertical-align: top; color: rgba(241, 232, 212, 0.85); border-top: 1px dashed rgba(241, 232, 212, 0.12); }
+  .groups td code { color: var(--paper); background: rgba(241, 232, 212, 0.08); padding: 0 4px; border-radius: 2px; white-space: pre-wrap; word-break: break-word; }
+  .groups .none { color: rgba(241, 232, 212, 0.4); font-style: italic; }
+  .groups .more { margin-top: 8px; color: rgba(241, 232, 212, 0.5); }
+  .tester-note { margin-top: 14px; color: rgba(241, 232, 212, 0.5); font: 12px/1.6 'JetBrains Mono', monospace; }
+
+  /* the step-by-step guide */
+  .guide-band { border: 1px solid var(--rule); background: var(--paper-deep); padding: 32px 36px; margin: 80px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  .guide-band h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 30px; line-height: 1.15; }
+  .guide-band h2 em { color: var(--stamp); }
+  .guide-band p { color: var(--ink-soft); margin-top: 8px; max-width: 60ch; }
+  .guide-band a { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--paper); background: var(--ink); text-decoration: none; padding: 14px 20px; white-space: nowrap; }
+  .guide-band a:hover { background: var(--stamp); }
+  @media (max-width: 780px) { .guide-band { grid-template-columns: 1fr; padding: 24px; } }
 
   /* fade-in on load */
   .fade-up {
@@ -911,7 +936,7 @@
         <div class="ref-body">
           <div class="ref-name">Possessive</div>
           <div class="ref-desc">Matches greedily and never backtracks. Not supported in all engines (e.g. JavaScript).</div>
-          <span class="ref-ex"><span class="label">ex</span>\d++  →  matches digits, won't release</span>
+          <span class="ref-ex"><span class="label">ex</span>\d++  →  takes every digit and never gives one back</span>
         </div>
       </div>
     </div>
@@ -1076,7 +1101,7 @@
         <div class="ref-body">
           <div class="ref-name">Literal backslash</div>
           <div class="ref-desc">A single backslash character in the input.</div>
-          <span class="ref-ex"><span class="label">ex</span>C:\\\\  →  C:<span class="match">\</span></span>
+          <span class="ref-ex"><span class="label">ex</span>C:\\  →  C:<span class="match">\</span></span>
         </div>
       </div>
 
@@ -1401,7 +1426,7 @@
           <span class="slash">/</span>
           <input type="text" id="pattern" value="\b\d+(st|nd|rd|th)\b" spellcheck="false" autocomplete="off">
           <span class="slash">/</span>
-          <input type="text" id="flags" value="gi" spellcheck="false" autocomplete="off" maxlength="6">
+          <input type="text" id="flags" value="gi" placeholder="g" spellcheck="false" autocomplete="off" maxlength="6">
         </div>
       </div>
 
@@ -1417,13 +1442,22 @@ Don't catch 101 Kleene St or 1starwarsmovie though.</textarea>
         <div class="results">
           <span class="count" id="count">— matches</span>
           <div class="highlight-output" id="output"></div>
+          <div class="groups" id="groups"></div>
         </div>
       </div>
     </div>
+    <p class="tester-note">Runs on your browser's JavaScript engine, so \A, \z, possessive quantifiers and the x flag are not available here. Empty matches, like ^ or \b, show as a thin red line.</p>
   </div>
 </section>
 
 <div class="container">
+  <aside class="guide-band" aria-labelledby="guide-title">
+    <div>
+      <h2 id="guide-title">Want to <em>learn</em> it, not just look it up?</h2>
+      <p>The Regex Field Guide takes you from your first pattern to lookarounds, step by step, with exercises, answers and practice files you can run in this laboratory.</p>
+    </div>
+    <a href="https://musahawa.gumroad.com/l/regex-guide">Get the guide</a>
+  </aside>
   <footer>
     <div class="ornament">/.*?/</div>
     Compiled with care · Set in Fraunces, Newsreader &amp; JetBrains Mono
@@ -1472,25 +1506,52 @@ Don't catch 101 Kleene St or 1starwarsmovie though.</textarea>
     let result = '';
     let lastIndex = 0;
     let matchCount = 0;
-    let safety = 0;
+    const rows = [];
+    const unicode = re.unicode || re.unicodeSets;
 
     let m;
     while ((m = re.exec(text)) !== null) {
-      if (safety++ > 10000) break;
-      // avoid infinite loops on zero-width matches
-      if (m.index === re.lastIndex) {
-        re.lastIndex++;
-        continue;
-      }
+      if (matchCount >= 10000) break;
       result += escapeHtml(text.slice(lastIndex, m.index));
-      result += '<mark>' + escapeHtml(m[0]) + '</mark>';
-      lastIndex = m.index + m[0].length;
+      if (m[0] === '') {
+        // An empty match (^, \b, x*): mark the spot, then step past it so the loop ends.
+        result += '<mark class="zw" title="empty match at ' + m.index + '"></mark>';
+        lastIndex = m.index;
+        const cp = unicode ? text.codePointAt(m.index) : 0;
+        re.lastIndex = m.index + (cp > 0xffff ? 2 : 1);
+      } else {
+        result += '<mark>' + escapeHtml(m[0]) + '</mark>';
+        lastIndex = m.index + m[0].length;
+      }
       matchCount++;
+      if (rows.length < 50) rows.push(m);
     }
     result += escapeHtml(text.slice(lastIndex));
 
     output.innerHTML = result || '<span style="color: rgba(241,232,212,0.4)">(empty)</span>';
     count.textContent = matchCount + ' match' + (matchCount === 1 ? '' : 'es');
+    drawGroups(rows, matchCount);
+  }
+
+  const groupsBox = document.getElementById('groups');
+  const show = (v) => (v === undefined ? '<span class="none">no match</span>' : '<code>' + (escapeHtml(v) || '<span class="none">empty</span>') + '</code>');
+  function drawGroups(rows, total) {
+    const hasGroups = rows.some((m) => m.length > 1);
+    if (!rows.length || !hasGroups) { groupsBox.innerHTML = ''; return; }
+    const nameOf = (i) => { const src = patternInput.value; let n = 0; const re = /\\.|\[(?:\\.|[^\]])*\]|\((\?<([A-Za-z_$][\w$]*)>|\?)?/g; let t;
+      while ((t = re.exec(src))) { if (t[0][0] !== '(' || t[1] === '?') continue; n++; if (n === i) return t[2] || ''; } return ''; };
+    const width = Math.max(...rows.map((m) => m.length));
+    let h = '<table><thead><tr><th>#</th><th>Match</th>';
+    for (let i = 1; i < width; i++) { const nm = nameOf(i); h += '<th>' + (nm ? escapeHtml(nm) : 'Group ' + i) + '</th>'; }
+    h += '</tr></thead><tbody>';
+    rows.forEach((m, k) => {
+      h += '<tr><td>' + (k + 1) + '</td><td>' + show(m[0]) + '</td>';
+      for (let i = 1; i < width; i++) h += '<td>' + show(m[i]) + '</td>';
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+    if (total > rows.length) h += '<p class="more">Showing the first ' + rows.length + ' of ' + total + ' matches.</p>';
+    groupsBox.innerHTML = h;
   }
 
   patternInput.addEventListener('input', run);
